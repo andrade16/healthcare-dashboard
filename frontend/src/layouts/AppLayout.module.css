@@ -1,0 +1,12 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  font-weight: 700;
+  color: var(--mantine-color-teal-7);
+}
+
+.main {
+  background-color: var(--mantine-color-gray-0);
+  min-height: 100vh;
+}
