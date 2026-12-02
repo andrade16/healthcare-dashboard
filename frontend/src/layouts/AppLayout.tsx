@@ -3,6 +3,8 @@ import { useDisclosure } from '@mantine/hooks';
 import { IconHeartbeat, IconLayoutDashboard, IconUsers } from '@tabler/icons-react';
 import { NavLink as RouterNavLink, Outlet } from 'react-router';
 
+import { ColorSchemeToggle } from '@/components/ColorSchemeToggle';
+
 import classes from './AppLayout.module.css';
 
 const navItems = [
@@ -32,22 +34,28 @@ export function AppLayout() {
       </AppShell.Header>
 
       <AppShell.Navbar p="sm">
-        {navItems.map(({ to, label, icon: Icon, end }) => (
-          <NavLink
-            key={to}
-            component={RouterNavLink}
-            to={to}
-            end={end}
-            label={label}
-            leftSection={<Icon size={18} stroke={1.6} />}
-            onClick={close}
-          />
-        ))}
+        {/* `grow` fills the remaining height, pinning the next section to the bottom */}
+        <AppShell.Section grow>
+          {navItems.map(({ to, label, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              component={RouterNavLink}
+              to={to}
+              end={end}
+              label={label}
+              leftSection={<Icon size={18} stroke={1.6} />}
+              onClick={close}
+            />
+          ))}
+        </AppShell.Section>
+
+        <AppShell.Section className={classes.navFooter}>
+          <ColorSchemeToggle />
+        </AppShell.Section>
       </AppShell.Navbar>
 
       <AppShell.Main className={classes.main}>
         <Outlet />
-        test
       </AppShell.Main>
     </AppShell>
   );
